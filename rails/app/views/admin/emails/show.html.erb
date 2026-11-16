@@ -1,0 +1,9 @@
+<% content_for :title, @email.subject %>
+
+<p><%= link_to "← Outbox", admin_emails_path %></p>
+
+<article class="email">
+  <h1><%= @email.subject %></h1>
+  <p class="muted">To <%= @email.to %>, <%= l @email.created_at, format: :long %> UTC</p>
+  <pre><%= @email.body %></pre>
+</article>

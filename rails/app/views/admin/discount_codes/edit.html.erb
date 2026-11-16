@@ -1,0 +1,4 @@
+<% content_for :title, @discount_code.code %>
+
+<h1><%= @discount_code.code %></h1>
+<%= render "form", discount_code: @discount_code %>

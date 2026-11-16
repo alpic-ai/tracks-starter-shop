@@ -1,0 +1,71 @@
+<% content_for :title, "Checkout · Bean & Leaf" %>
+
+<h1>Checkout</h1>
+
+<div class="checkout">
+  <%= form_with model: @checkout, url: checkout_path, class: "stacked" do |form| %>
+    <%= error_for(@checkout, :base) %>
+
+    <fieldset>
+      <legend>Contact</legend>
+      <%= form.label :email %>
+      <%= form.email_field :email, autocomplete: "email" %>
+      <%= error_for(@checkout, :email) %>
+
+      <%= form.label :name %>
+      <%= form.text_field :name, autocomplete: "name" %>
+      <%= error_for(@checkout, :name) %>
+    </fieldset>
+
+    <fieldset>
+      <legend>Shipping address</legend>
+      <%= form.label :address_line, "Address" %>
+      <%= form.text_field :address_line, autocomplete: "address-line1" %>
+      <%= error_for(@checkout, :address_line) %>
+
+      <%= form.label :city %>
+      <%= form.text_field :city, autocomplete: "address-level2" %>
+      <%= error_for(@checkout, :city) %>
+
+      <%= form.label :postal_code %>
+      <%= form.text_field :postal_code, autocomplete: "postal-code" %>
+      <%= error_for(@checkout, :postal_code) %>
+
+      <%= form.label :country %>
+      <%= form.text_field :country, autocomplete: "country-name" %>
+      <%= error_for(@checkout, :country) %>
+    </fieldset>
+
+    <fieldset>
+      <legend>Card</legend>
+      <%= form.label :card_number %>
+      <%= form.text_field :card_number, autocomplete: "cc-number", inputmode: "numeric", placeholder: "4242 4242 4242 4242" %>
+      <%= error_for(@checkout, :card_number) %>
+
+      <div class="row">
+        <div>
+          <%= form.label :card_expiry, "Expiry" %>
+          <%= form.text_field :card_expiry, autocomplete: "cc-exp", placeholder: "MM/YY" %>
+          <%= error_for(@checkout, :card_expiry) %>
+        </div>
+        <div>
+          <%= form.label :card_cvc, "CVC" %>
+          <%= form.text_field :card_cvc, autocomplete: "cc-csc", inputmode: "numeric" %>
+          <%= error_for(@checkout, :card_cvc) %>
+        </div>
+      </div>
+    </fieldset>
+
+    <%= form.submit "Pay #{euros(current_cart.total)}", class: "button" %>
+  <% end %>
+
+  <aside class="order-summary">
+    <h2>Your order</h2>
+    <ul class="summary-lines">
+      <% current_cart.lines.each do |line| %>
+        <li><span><%= line.quantity %> × <%= line.product.name %></span> <span><%= euros(line.total) %></span></li>
+      <% end %>
+    </ul>
+    <%= render "totals", totals: current_cart, discount_code: current_cart.applied_discount_code&.code %>
+  </aside>
+</div>

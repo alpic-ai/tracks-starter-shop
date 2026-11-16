@@ -1,0 +1,12 @@
+<% content_for :title, "Orders" %>
+
+<h1>Orders</h1>
+
+<nav class="filters">
+  <%= link_to "All", admin_orders_path, class: ("current" unless @status) %>
+  <% Order.statuses.each_key do |status| %>
+    <%= link_to status.capitalize, admin_orders_path(status: status), class: ("current" if @status == status) %>
+  <% end %>
+</nav>
+
+<%= render "table", orders: @orders %>

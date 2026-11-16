@@ -1,0 +1,29 @@
+<% content_for :title, @category ? "#{@category.name} · Bean & Leaf" : "Bean & Leaf" %>
+
+<div class="page-heading">
+  <h1><%= @category&.name || "All products" %></h1>
+  <%= form_with url: root_path, method: :get, class: "search" do |form| %>
+    <%= form.hidden_field :category, value: @category&.slug if @category %>
+    <%= form.search_field :q, value: params[:q], placeholder: "Search by name", aria: { label: "Search by name" } %>
+    <%= form.submit "Search", name: nil %>
+  <% end %>
+</div>
+
+<% if @products.any? %>
+  <ul class="product-grid">
+    <% @products.each do |product| %>
+      <li>
+        <%= link_to product_path(product), class: "product-card" do %>
+          <span class="emoji"><%= product.emoji %></span>
+          <span class="name"><%= product.name %></span>
+          <span class="price"><%= euros(product.price) %></span>
+          <% if product.out_of_stock? %>
+            <span class="out-of-stock">Out of stock</span>
+          <% end %>
+        <% end %>
+      </li>
+    <% end %>
+  </ul>
+<% else %>
+  <p class="empty">No products match your search.</p>
+<% end %>

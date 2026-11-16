@@ -1,0 +1,45 @@
+<% content_for :title, @order.number %>
+
+<div class="page-heading">
+  <h1><%= @order.number %> <%= status_badge(@order) %></h1>
+  <div class="actions">
+    <% if @order.paid? %>
+      <%= button_to "Mark shipped", ship_admin_order_path(@order), method: :patch, class: "button" %>
+      <%= button_to "Cancel order", cancel_admin_order_path(@order), method: :patch, class: "button-danger", data: { turbo_confirm: "Cancel #{@order.number} and put its stock back?" } %>
+    <% elsif @order.shipped? %>
+      <%= button_to "Mark delivered", deliver_admin_order_path(@order), method: :patch, class: "button" %>
+    <% end %>
+  </div>
+</div>
+
+<div class="columns">
+  <section>
+    <h2>Lines</h2>
+    <table>
+      <tbody>
+        <% @order.lines.each do |line| %>
+          <tr>
+            <td><%= line.quantity %> × <%= line.name %></td>
+            <td class="amount"><%= euros(line.unit_price) %></td>
+            <td class="amount"><%= euros(line.total) %></td>
+          </tr>
+        <% end %>
+      </tbody>
+    </table>
+    <%= render "totals", totals: @order, discount_code: @order.discount_code %>
+  </section>
+
+  <section>
+    <h2>Customer</h2>
+    <p>
+      <%= @order.name %><br>
+      <%= mail_to @order.email %>
+    </p>
+    <p>
+      <%= @order.address_line %><br>
+      <%= @order.postal_code %> <%= @order.city %><br>
+      <%= @order.country %>
+    </p>
+    <p class="muted">Placed <%= l @order.created_at, format: :long %> UTC</p>
+  </section>
+</div>

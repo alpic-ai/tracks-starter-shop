@@ -1,0 +1,16 @@
+Hi <%= @order.first_name %>,
+
+Thanks for your order <%= @order.number %>.
+
+<% @order.lines.each do |line| -%>
+<%= line.quantity %> × <%= line.name %>  <%= euros(line.total) %>
+<% end -%>
+
+Subtotal <%= euros(@order.subtotal) %>
+<% if @order.discount_code -%>
+Discount (<%= @order.discount_code %>) −<%= euros(@order.discount) %>
+<% end -%>
+Shipping <%= euros(@order.shipping) %>
+Total <%= euros(@order.total) %>
+
+Bean & Leaf

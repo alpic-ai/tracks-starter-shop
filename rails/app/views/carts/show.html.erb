@@ -1,0 +1,54 @@
+<% content_for :title, "Your cart · Bean & Leaf" %>
+
+<h1>Your cart</h1>
+
+<% if current_cart.empty? %>
+  <p class="empty">Your cart is empty. <%= link_to "Browse the shop", root_path %>.</p>
+<% else %>
+  <table class="lines">
+    <thead>
+      <tr><th>Product</th><th>Price</th><th>Quantity</th><th class="amount">Total</th><th></th></tr>
+    </thead>
+    <tbody>
+      <% current_cart.lines.each do |line| %>
+        <tr>
+          <td><%= line.product.emoji %> <%= link_to line.product.name, product_path(line.product) %></td>
+          <td><%= euros(line.product.price) %></td>
+          <td>
+            <%= form_with url: cart_item_path(line.product), method: :patch, class: "inline" do |form| %>
+              <%= form.number_field :quantity, value: line.quantity, min: 1, max: line.product.stock, aria: { label: "Quantity of #{line.product.name}" } %>
+              <%= form.submit "Update", class: "button-link" %>
+            <% end %>
+          </td>
+          <td class="amount"><%= euros(line.total) %></td>
+          <td><%= button_to "Remove", cart_item_path(line.product), method: :delete, class: "button-link" %></td>
+        </tr>
+      <% end %>
+    </tbody>
+  </table>
+
+  <div class="cart-summary">
+    <div>
+      <% if current_cart.discount_code %>
+        <p>
+          Discount code <strong><%= current_cart.discount_code.code %></strong>
+          <%= button_to "Remove", cart_discount_path, method: :delete, class: "button-link", form_class: "inline" %>
+        </p>
+        <% if current_cart.discount_refusal %>
+          <p class="field-error"><%= current_cart.discount_refusal %></p>
+        <% end %>
+      <% else %>
+        <%= form_with url: cart_discount_path, class: "inline" do |form| %>
+          <%= form.label :code, "Discount code" %>
+          <%= form.text_field :code %>
+          <%= form.submit "Apply", class: "button-secondary" %>
+        <% end %>
+      <% end %>
+    </div>
+
+    <div>
+      <%= render "totals", totals: current_cart, discount_code: current_cart.applied_discount_code&.code %>
+      <%= link_to "Checkout", checkout_path, class: "button" %>
+    </div>
+  </div>
+<% end %>

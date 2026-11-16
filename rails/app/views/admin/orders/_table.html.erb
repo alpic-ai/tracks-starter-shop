@@ -1,0 +1,20 @@
+<% if orders.any? %>
+  <table>
+    <thead>
+      <tr><th>Order</th><th>Customer</th><th>Date</th><th>Status</th><th class="amount">Total</th></tr>
+    </thead>
+    <tbody>
+      <% orders.each do |order| %>
+        <tr>
+          <td><%= link_to order.number, admin_order_path(order) %></td>
+          <td><%= order.name %></td>
+          <td><%= l order.created_at, format: :short %></td>
+          <td><%= status_badge(order) %></td>
+          <td class="amount"><%= euros(order.total) %></td>
+        </tr>
+      <% end %>
+    </tbody>
+  </table>
+<% else %>
+  <p class="empty">No orders.</p>
+<% end %>

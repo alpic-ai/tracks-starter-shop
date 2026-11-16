@@ -1,0 +1,15 @@
+<% content_for :title, "Order #{@order.number} · Bean & Leaf" %>
+
+<h1>Thank you, <%= @order.first_name %></h1>
+<p>Order <strong><%= @order.number %></strong> is <%= status_badge(@order) %>. A confirmation is on its way to <%= @order.email %>.</p>
+
+<div class="order-summary">
+  <ul class="summary-lines">
+    <% @order.lines.each do |line| %>
+      <li><span><%= line.quantity %> × <%= line.name %></span> <span><%= euros(line.total) %></span></li>
+    <% end %>
+  </ul>
+  <%= render "totals", totals: @order, discount_code: @order.discount_code %>
+</div>
+
+<p><%= link_to "Continue shopping", root_path %></p>

@@ -1,0 +1,28 @@
+<%= form_with model: [ :admin, discount_code ], class: "stacked narrow" do |form| %>
+  <%= error_for(discount_code, :base) %>
+
+  <%= form.label :code %>
+  <%= form.text_field :code %>
+  <%= error_for(discount_code, :code) %>
+
+  <div class="row">
+    <div>
+      <%= form.label :percent_off, "Percent off" %>
+      <%= form.number_field :percent_off, min: 1, max: 100 %>
+      <%= error_for(discount_code, :percent_off) %>
+    </div>
+    <div>
+      <%= form.label :amount_off_in_euros, "or amount off (€)" %>
+      <%= form.number_field :amount_off_in_euros, step: 0.01, min: 0 %>
+      <%= error_for(discount_code, :amount_off) %>
+    </div>
+  </div>
+
+  <%= form.label :minimum_subtotal_in_euros, "Minimum subtotal (€)" %>
+  <%= form.number_field :minimum_subtotal_in_euros, step: 0.01, min: 0 %>
+  <%= error_for(discount_code, :minimum_subtotal) %>
+
+  <label class="checkbox"><%= form.check_box :active %> Active</label>
+
+  <%= form.submit class: "button" %>
+<% end %>

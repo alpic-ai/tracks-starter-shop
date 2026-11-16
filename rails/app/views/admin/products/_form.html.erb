@@ -1,0 +1,37 @@
+<%= form_with model: [ :admin, product ], class: "stacked narrow" do |form| %>
+  <%= form.label :name %>
+  <%= form.text_field :name %>
+  <%= error_for(product, :name) %>
+
+  <%= form.label :slug %>
+  <%= form.text_field :slug, disabled: product.persisted? %>
+  <%= error_for(product, :slug) %>
+
+  <%= form.label :category_id, "Category" %>
+  <%= form.collection_select :category_id, Category.order(:id), :id, :name %>
+  <%= error_for(product, :category) %>
+
+  <%= form.label :emoji %>
+  <%= form.text_field :emoji %>
+  <%= error_for(product, :emoji) %>
+
+  <%= form.label :description %>
+  <%= form.text_area :description, rows: 4 %>
+
+  <div class="row">
+    <div>
+      <%= form.label :price_in_euros, "Price (€)" %>
+      <%= form.number_field :price_in_euros, step: 0.01, min: 0 %>
+      <%= error_for(product, :price) %>
+    </div>
+    <div>
+      <%= form.label :stock %>
+      <%= form.number_field :stock, min: 0 %>
+      <%= error_for(product, :stock) %>
+    </div>
+  </div>
+
+  <label class="checkbox"><%= form.check_box :active %> Active, shown in the shop</label>
+
+  <%= form.submit class: "button" %>
+<% end %>

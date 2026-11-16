@@ -1,0 +1,26 @@
+<% content_for :title, "Discounts" %>
+
+<div class="page-heading">
+  <h1>Discount codes</h1>
+  <%= link_to "New discount code", new_admin_discount_code_path, class: "button" %>
+</div>
+
+<table>
+  <thead>
+    <tr><th>Code</th><th>Discount</th><th class="amount">Minimum subtotal</th><th>Status</th><th></th></tr>
+  </thead>
+  <tbody>
+    <% @discount_codes.each do |discount_code| %>
+      <tr class="<%= "inactive" unless discount_code.active? %>">
+        <td><%= link_to discount_code.code, edit_admin_discount_code_path(discount_code) %></td>
+        <td><%= discount_code.percent_off ? "#{discount_code.percent_off}% off" : "#{euros(discount_code.amount_off)} off" %></td>
+        <td class="amount"><%= euros(discount_code.minimum_subtotal) %></td>
+        <td><%= discount_code.active? ? "Active" : "Inactive" %></td>
+        <td>
+          <%= button_to discount_code.active? ? "Deactivate" : "Activate", admin_discount_code_path(discount_code),
+                method: :patch, params: { discount_code: { active: !discount_code.active? } }, class: "button-link" %>
+        </td>
+      </tr>
+    <% end %>
+  </tbody>
+</table>

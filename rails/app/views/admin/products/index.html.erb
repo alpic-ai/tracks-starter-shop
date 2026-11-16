@@ -1,0 +1,23 @@
+<% content_for :title, "Products" %>
+
+<div class="page-heading">
+  <h1>Products</h1>
+  <%= link_to "New product", new_admin_product_path, class: "button" %>
+</div>
+
+<table>
+  <thead>
+    <tr><th>Product</th><th>Category</th><th class="amount">Price</th><th class="amount">Stock</th><th>Status</th></tr>
+  </thead>
+  <tbody>
+    <% @products.each do |product| %>
+      <tr class="<%= "inactive" unless product.active? %>">
+        <td><%= product.emoji %> <%= link_to product.name, edit_admin_product_path(product) %></td>
+        <td><%= product.category.name %></td>
+        <td class="amount"><%= euros(product.price) %></td>
+        <td class="amount"><%= product.stock %></td>
+        <td><%= product.active? ? "Active" : "Inactive" %></td>
+      </tr>
+    <% end %>
+  </tbody>
+</table>

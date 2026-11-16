@@ -1,0 +1,22 @@
+<% content_for :title, "Outbox" %>
+
+<h1>Outbox</h1>
+
+<% if @emails.any? %>
+  <table>
+    <thead>
+      <tr><th>Subject</th><th>To</th><th>Date</th></tr>
+    </thead>
+    <tbody>
+      <% @emails.each do |email| %>
+        <tr>
+          <td><%= link_to email.subject, admin_email_path(email) %></td>
+          <td><%= email.to %></td>
+          <td><%= l email.created_at, format: :short %></td>
+        </tr>
+      <% end %>
+    </tbody>
+  </table>
+<% else %>
+  <p class="empty">No emails yet.</p>
+<% end %>

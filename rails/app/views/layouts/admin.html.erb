@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <title><%= content_for(:title) || "Admin" %> · Bean & Leaf</title>
+    <meta name="viewport" content="width=device-width,initial-scale=1">
+    <%= csrf_meta_tags %>
+    <%= csp_meta_tag %>
+
+    <link rel="icon" href="/icon.png" type="image/png">
+    <link rel="icon" href="/icon.svg" type="image/svg+xml">
+
+    <%= stylesheet_link_tag :app, "data-turbo-track": "reload" %>
+    <%= javascript_importmap_tags %>
+  </head>
+
+  <body class="admin">
+    <header class="site-header">
+      <div class="container">
+        <%= link_to "Bean & Leaf admin", admin_root_path, class: "brand" %>
+        <nav>
+          <%= link_to "Dashboard", admin_root_path %>
+          <%= link_to "Products", admin_products_path %>
+          <%= link_to "Orders", admin_orders_path %>
+          <%= link_to "Discounts", admin_discount_codes_path %>
+          <%= link_to "Outbox", admin_emails_path %>
+        </nav>
+        <%= link_to "View shop", root_path, class: "cart-link" %>
+      </div>
+    </header>
+
+    <main class="container">
+      <%= render "layouts/flash" %>
+      <%= yield %>
+    </main>
+  </body>
+</html>
