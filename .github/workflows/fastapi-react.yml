@@ -1,6 +1,7 @@
 name: FastAPI + React
 
 on:
+  workflow_dispatch:
   push:
     paths:
       - "fastapi-react/**"

@@ -1,6 +1,7 @@
 name: Django
 
 on:
+  workflow_dispatch:
   push:
     paths:
       - django/**

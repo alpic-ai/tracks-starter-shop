@@ -18,6 +18,7 @@ Bean & Leaf, a small online shop: storefront, admin, cart, checkout and orders, 
 ```sh
 composer install && npm install
 cp .env.example .env && php artisan key:generate
+touch database/database.sqlite
 php artisan migrate --seed
 composer run dev
 ```

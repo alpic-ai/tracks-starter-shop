@@ -1,6 +1,7 @@
 name: Laravel
 
 on:
+  workflow_dispatch:
   push:
     paths:
       - laravel/**
@@ -34,6 +35,7 @@ jobs:
       - run: composer install --no-interaction --no-progress
       - run: npm ci
       - run: cp .env.example .env && php artisan key:generate
+      - run: touch database/database.sqlite
       - run: php artisan migrate --seed --no-interaction
       - run: npm run build
       - run: composer test
