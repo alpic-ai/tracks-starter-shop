@@ -1,0 +1,262 @@
+{
+  "categories": [
+    { "slug": "coffee", "name": "Coffee" },
+    { "slug": "tea", "name": "Tea" },
+    { "slug": "brewing", "name": "Brewing gear" },
+    { "slug": "mugs", "name": "Mugs & cups" }
+  ],
+  "products": [
+    {
+      "slug": "ethiopia-yirgacheffe",
+      "name": "Ethiopia Yirgacheffe",
+      "category": "coffee",
+      "emoji": "☕",
+      "price": 1650,
+      "stock": 40,
+      "active": true,
+      "description": "Washed heirloom beans from Gedeo. Jasmine, bergamot and lemon, light roast. 250 g, whole bean."
+    },
+    {
+      "slug": "colombia-huila",
+      "name": "Colombia Huila",
+      "category": "coffee",
+      "emoji": "☕",
+      "price": 1400,
+      "stock": 35,
+      "active": true,
+      "description": "Caturra and Castillo from small farms around Pitalito. Red apple, caramel and cocoa, medium roast. 250 g, whole bean."
+    },
+    {
+      "slug": "brazil-cerrado",
+      "name": "Brazil Cerrado",
+      "category": "coffee",
+      "emoji": "☕",
+      "price": 1200,
+      "stock": 3,
+      "active": true,
+      "description": "Natural process, low acidity. Hazelnut and milk chocolate, a forgiving espresso. 250 g, whole bean."
+    },
+    {
+      "slug": "house-espresso",
+      "name": "House Espresso Blend",
+      "category": "coffee",
+      "emoji": "☕",
+      "price": 1350,
+      "stock": 60,
+      "active": true,
+      "description": "Brazil and Guatemala, roasted for espresso and milk drinks. Dark chocolate and brown sugar. 250 g, whole bean."
+    },
+    {
+      "slug": "decaf-mexico",
+      "name": "Decaf Mexico",
+      "category": "coffee",
+      "emoji": "☕",
+      "price": 1450,
+      "stock": 0,
+      "active": true,
+      "description": "Swiss Water decaffeinated beans from Chiapas. Toffee and orange, all the taste without the caffeine. 250 g, whole bean."
+    },
+    {
+      "slug": "sencha-uji",
+      "name": "Sencha Uji",
+      "category": "tea",
+      "emoji": "🍵",
+      "price": 1100,
+      "stock": 25,
+      "active": true,
+      "description": "Steamed green tea from Kyoto prefecture. Grassy, sweet and bright. 50 g, loose leaf."
+    },
+    {
+      "slug": "earl-grey",
+      "name": "Earl Grey Supreme",
+      "category": "tea",
+      "emoji": "🫖",
+      "price": 900,
+      "stock": 30,
+      "active": true,
+      "description": "Ceylon black tea with Calabrian bergamot and cornflower petals. 100 g, loose leaf."
+    },
+    {
+      "slug": "ceremonial-matcha",
+      "name": "Ceremonial Matcha",
+      "category": "tea",
+      "emoji": "🍵",
+      "price": 2400,
+      "stock": 5,
+      "active": true,
+      "description": "Stone-ground first harvest tencha from Nishio. Umami and creamy, for whisking with water. 30 g tin."
+    },
+    {
+      "slug": "rooibos-vanilla",
+      "name": "Rooibos Vanilla",
+      "category": "tea",
+      "emoji": "🫖",
+      "price": 800,
+      "stock": 20,
+      "active": true,
+      "description": "Caffeine-free South African rooibos with Madagascar vanilla. 100 g, loose leaf."
+    },
+    {
+      "slug": "winter-chai",
+      "name": "Winter Chai",
+      "category": "tea",
+      "emoji": "🫖",
+      "price": 950,
+      "stock": 12,
+      "active": false,
+      "description": "Assam with cinnamon, cardamom, ginger and clove. Back next winter. 100 g, loose leaf."
+    },
+    {
+      "slug": "pour-over-dripper",
+      "name": "Ceramic Pour-Over Dripper",
+      "category": "brewing",
+      "emoji": "🫗",
+      "price": 2100,
+      "stock": 15,
+      "active": true,
+      "description": "A cone dripper in glazed porcelain, for one or two cups. Takes size 02 filters."
+    },
+    {
+      "slug": "paper-filters",
+      "name": "Paper Filters (100)",
+      "category": "brewing",
+      "emoji": "📄",
+      "price": 600,
+      "stock": 80,
+      "active": true,
+      "description": "Unbleached size 02 cone filters, a hundred to a box."
+    },
+    {
+      "slug": "burr-grinder",
+      "name": "Hand Burr Grinder",
+      "category": "brewing",
+      "emoji": "⚙️",
+      "price": 8900,
+      "stock": 4,
+      "active": true,
+      "description": "Stainless steel conical burrs with 40 clicks, from espresso to French press."
+    },
+    {
+      "slug": "gooseneck-kettle",
+      "name": "Gooseneck Kettle",
+      "category": "brewing",
+      "emoji": "🫖",
+      "price": 4500,
+      "stock": 10,
+      "active": true,
+      "description": "A 0.9 L stovetop kettle with a slim spout for a slow, even pour."
+    },
+    {
+      "slug": "stoneware-mug",
+      "name": "Stoneware Mug",
+      "category": "mugs",
+      "emoji": "☕",
+      "price": 1800,
+      "stock": 24,
+      "active": true,
+      "description": "Handmade in Portugal, speckled glaze, 300 ml. Each one a little different."
+    },
+    {
+      "slug": "double-wall-glass",
+      "name": "Double-Wall Glass (2)",
+      "category": "mugs",
+      "emoji": "🥃",
+      "price": 2200,
+      "stock": 2,
+      "active": true,
+      "description": "Borosilicate glasses that keep drinks hot and hands cool. 250 ml, a pair."
+    }
+  ],
+  "discountCodes": [
+    { "code": "WELCOME10", "percentOff": 10, "amountOff": null, "minimumSubtotal": 0, "active": true },
+    { "code": "SAVE5", "percentOff": null, "amountOff": 500, "minimumSubtotal": 4000, "active": true },
+    { "code": "SPRING", "percentOff": 15, "amountOff": null, "minimumSubtotal": 0, "active": false }
+  ],
+  "orders": [
+    {
+      "number": "BL-1001",
+      "email": "ada@example.com",
+      "name": "Ada Lovelace",
+      "address": {
+        "line": "12 St James's Square",
+        "city": "London",
+        "postalCode": "SW1Y 4JH",
+        "country": "United Kingdom"
+      },
+      "lines": [
+        { "product": "ethiopia-yirgacheffe", "name": "Ethiopia Yirgacheffe", "unitPrice": 1650, "quantity": 2 },
+        { "product": "paper-filters", "name": "Paper Filters (100)", "unitPrice": 600, "quantity": 1 }
+      ],
+      "discountCode": null,
+      "subtotal": 3900,
+      "discount": 0,
+      "shipping": 490,
+      "total": 4390,
+      "status": "delivered",
+      "createdAt": "2026-11-02T09:14:00Z"
+    },
+    {
+      "number": "BL-1002",
+      "email": "grace@example.com",
+      "name": "Grace Hopper",
+      "address": { "line": "2 Rue de Rivoli", "city": "Paris", "postalCode": "75004", "country": "France" },
+      "lines": [{ "product": "burr-grinder", "name": "Hand Burr Grinder", "unitPrice": 8900, "quantity": 1 }],
+      "discountCode": "WELCOME10",
+      "subtotal": 8900,
+      "discount": 890,
+      "shipping": 0,
+      "total": 8010,
+      "status": "shipped",
+      "createdAt": "2026-11-10T16:40:00Z"
+    },
+    {
+      "number": "BL-1003",
+      "email": "alan@example.com",
+      "name": "Alan Turing",
+      "address": { "line": "Oxford Road", "city": "Manchester", "postalCode": "M13 9PL", "country": "United Kingdom" },
+      "lines": [
+        { "product": "sencha-uji", "name": "Sencha Uji", "unitPrice": 1100, "quantity": 1 },
+        { "product": "stoneware-mug", "name": "Stoneware Mug", "unitPrice": 1800, "quantity": 2 }
+      ],
+      "discountCode": "SAVE5",
+      "subtotal": 4700,
+      "discount": 500,
+      "shipping": 490,
+      "total": 4690,
+      "status": "paid",
+      "createdAt": "2026-11-15T11:05:00Z"
+    }
+  ],
+  "emails": [
+    {
+      "to": "ada@example.com",
+      "subject": "Order BL-1001 confirmed",
+      "body": "Hi Ada,\n\nThanks for your order BL-1001.\n\n2 × Ethiopia Yirgacheffe  €33.00\n1 × Paper Filters (100)  €6.00\n\nSubtotal €39.00\nShipping €4.90\nTotal €43.90\n\nBean & Leaf",
+      "createdAt": "2026-11-02T09:14:00Z"
+    },
+    {
+      "to": "ada@example.com",
+      "subject": "Order BL-1001 shipped",
+      "body": "Hi Ada,\n\nYour order BL-1001 is on its way.\n\nBean & Leaf",
+      "createdAt": "2026-11-03T14:00:00Z"
+    },
+    {
+      "to": "grace@example.com",
+      "subject": "Order BL-1002 confirmed",
+      "body": "Hi Grace,\n\nThanks for your order BL-1002.\n\n1 × Hand Burr Grinder  €89.00\n\nSubtotal €89.00\nDiscount (WELCOME10) −€8.90\nShipping €0.00\nTotal €80.10\n\nBean & Leaf",
+      "createdAt": "2026-11-10T16:40:00Z"
+    },
+    {
+      "to": "grace@example.com",
+      "subject": "Order BL-1002 shipped",
+      "body": "Hi Grace,\n\nYour order BL-1002 is on its way.\n\nBean & Leaf",
+      "createdAt": "2026-11-11T10:30:00Z"
+    },
+    {
+      "to": "alan@example.com",
+      "subject": "Order BL-1003 confirmed",
+      "body": "Hi Alan,\n\nThanks for your order BL-1003.\n\n1 × Sencha Uji  €11.00\n2 × Stoneware Mug  €36.00\n\nSubtotal €47.00\nDiscount (SAVE5) −€5.00\nShipping €4.90\nTotal €46.90\n\nBean & Leaf",
+      "createdAt": "2026-11-15T11:05:00Z"
+    }
+  ]
+}
