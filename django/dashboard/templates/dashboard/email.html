@@ -1,0 +1,8 @@
+{% extends 'dashboard/base.html' %}
+
+{% block content %}
+  <p><a href="{% url 'dashboard:outbox' %}">← Outbox</a></p>
+  <h1>{{ email.subject }}</h1>
+  <p class="muted">To {{ email.to }}, {{ email.created_at|date:'Y-m-d H:i' }} UTC</p>
+  <pre class="email-body">{{ email.body }}</pre>
+{% endblock %}

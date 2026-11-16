@@ -1,0 +1,33 @@
+{% extends 'dashboard/base.html' %}
+
+{% block content %}
+  <div class="toolbar">
+    <h1>Order {{ order.number }} <span class="status status-{{ order.status }}">{{ order.get_status_display|lower }}</span></h1>
+    <div class="actions">
+      {% for status in order.next_statuses %}
+        <form method="post" action="{% url 'dashboard:order_status' order.number %}">
+          {% csrf_token %}
+          <input type="hidden" name="status" value="{{ status }}">
+          <button type="submit"{% if status == 'cancelled' %} class="danger"{% else %} class="primary"{% endif %}>
+            {% if status == 'cancelled' %}Cancel{% else %}Mark {{ status.label|lower }}{% endif %}
+          </button>
+        </form>
+      {% endfor %}
+    </div>
+  </div>
+  <p class="muted">Placed {{ order.created_at|date:'Y-m-d H:i' }} UTC</p>
+
+  <div class="customer">
+    <h2>Customer</h2>
+    <p>
+      {{ order.name }}<br>
+      <a href="mailto:{{ order.email }}">{{ order.email }}</a><br>
+      {{ order.address_line }}<br>
+      {{ order.postal_code }} {{ order.city }}<br>
+      {{ order.country }}
+    </p>
+  </div>
+
+  <h2>Lines</h2>
+  {% include 'includes/order_lines.html' %}
+{% endblock %}

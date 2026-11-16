@@ -1,0 +1,28 @@
+{% extends 'base.html' %}
+{% load money %}
+
+{% block content %}
+  <div class="toolbar">
+    <h1>{{ category.name|default:'All products' }}</h1>
+    <form method="get" class="search">
+      {% if category %}<input type="hidden" name="category" value="{{ category.slug }}">{% endif %}
+      <input type="search" name="q" value="{{ query }}" placeholder="Search by name" aria-label="Search by name">
+      <button type="submit">Search</button>
+    </form>
+  </div>
+
+  <ul class="product-grid">
+    {% for product in products %}
+      <li class="card">
+        <a href="{{ product.get_absolute_url }}">
+          <span class="emoji">{{ product.emoji }}</span>
+          <span class="product-name">{{ product.name }}</span>
+          <span class="price">{{ product.price|euros }}</span>
+          {% if not product.stock %}<span class="badge">Out of stock</span>{% endif %}
+        </a>
+      </li>
+    {% empty %}
+      <li class="empty">No products match.</li>
+    {% endfor %}
+  </ul>
+{% endblock %}

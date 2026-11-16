@@ -1,0 +1,27 @@
+name: Django
+
+on:
+  push:
+    paths:
+      - django/**
+      - .github/workflows/django.yml
+  pull_request:
+    paths:
+      - django/**
+      - .github/workflows/django.yml
+
+defaults:
+  run:
+    working-directory: django
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+      - uses: astral-sh/setup-uv@v10
+        with:
+          working-directory: django
+      - run: uv sync --locked
+      - run: uv run python manage.py migrate && uv run python manage.py seed
+      - run: uv run python manage.py test

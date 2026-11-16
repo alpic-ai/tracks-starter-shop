@@ -1,0 +1,30 @@
+{% extends 'dashboard/base.html' %}
+{% load money %}
+
+{% block content %}
+  <div class="toolbar">
+    <h1>Discount codes</h1>
+    <a class="button primary" href="{% url 'dashboard:discount_new' %}">New discount code</a>
+  </div>
+  <table>
+    <thead>
+      <tr><th>Code</th><th>Discount</th><th class="number">Minimum subtotal</th><th>Status</th><th></th></tr>
+    </thead>
+    <tbody>
+      {% for discount_code in discount_codes %}
+        <tr>
+          <td><a href="{% url 'dashboard:discount_edit' discount_code.pk %}">{{ discount_code.code }}</a></td>
+          <td>{{ discount_code.summary }}</td>
+          <td class="number">{{ discount_code.minimum_subtotal|euros }}</td>
+          <td>{% if discount_code.active %}active{% else %}<span class="muted">inactive</span>{% endif %}</td>
+          <td>
+            <form method="post" action="{% url 'dashboard:discount_toggle' discount_code.pk %}">
+              {% csrf_token %}
+              <button type="submit" class="link">{% if discount_code.active %}Deactivate{% else %}Activate{% endif %}</button>
+            </form>
+          </td>
+        </tr>
+      {% endfor %}
+    </tbody>
+  </table>
+{% endblock %}

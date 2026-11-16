@@ -1,0 +1,14 @@
+{% extends 'base.html' %}
+
+{% block title %}Admin · Bean &amp; Leaf{% endblock %}
+
+{% block nav %}
+  <nav class="admin-nav">
+    <strong>Admin</strong>
+    <a href="{% url 'dashboard:index' %}">Overview</a>
+    <a href="{% url 'dashboard:products' %}">Products</a>
+    <a href="{% url 'dashboard:orders' %}">Orders</a>
+    <a href="{% url 'dashboard:discounts' %}">Discounts</a>
+    <a href="{% url 'dashboard:outbox' %}">Outbox</a>
+  </nav>
+{% endblock %}

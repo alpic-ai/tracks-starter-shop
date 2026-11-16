@@ -1,0 +1,17 @@
+{% load money %}
+<table>
+  <thead>
+    <tr><th>Product</th><th class="number">Price</th><th class="number">Quantity</th><th class="number">Total</th></tr>
+  </thead>
+  <tbody>
+    {% for line in order.lines.all %}
+      <tr>
+        <td>{{ line.name }}</td>
+        <td class="number">{{ line.unit_price|euros }}</td>
+        <td class="number">{{ line.quantity }}</td>
+        <td class="number">{{ line.total|euros }}</td>
+      </tr>
+    {% endfor %}
+  </tbody>
+</table>
+{% include 'includes/totals.html' with totals=order %}

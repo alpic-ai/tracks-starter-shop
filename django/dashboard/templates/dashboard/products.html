@@ -1,0 +1,25 @@
+{% extends 'dashboard/base.html' %}
+{% load money %}
+
+{% block content %}
+  <div class="toolbar">
+    <h1>Products</h1>
+    <a class="button primary" href="{% url 'dashboard:product_new' %}">New product</a>
+  </div>
+  <table>
+    <thead>
+      <tr><th>Product</th><th>Category</th><th class="number">Price</th><th class="number">Stock</th><th>Status</th></tr>
+    </thead>
+    <tbody>
+      {% for product in products %}
+        <tr>
+          <td><a href="{% url 'dashboard:product_edit' product.pk %}">{{ product.emoji }} {{ product.name }}</a></td>
+          <td>{{ product.category.name }}</td>
+          <td class="number">{{ product.price|euros }}</td>
+          <td class="number">{{ product.stock }}</td>
+          <td>{% if product.active %}active{% else %}<span class="muted">inactive</span>{% endif %}</td>
+        </tr>
+      {% endfor %}
+    </tbody>
+  </table>
+{% endblock %}

@@ -1,0 +1,12 @@
+{% load money %}{% autoescape off %}Hi {{ order.first_name }},
+
+Thanks for your order {{ order.number }}.
+
+{% for line in order.lines.all %}{{ line.quantity }} × {{ line.name }}  {{ line.total|euros }}
+{% endfor %}
+Subtotal {{ order.subtotal|euros }}
+{% if order.discount %}Discount ({{ order.discount_code }}) −{{ order.discount|euros }}
+{% endif %}Shipping {{ order.shipping|euros }}
+Total {{ order.total|euros }}
+
+Bean & Leaf{% endautoescape %}

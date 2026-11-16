@@ -1,0 +1,5 @@
+{% autoescape off %}Hi {{ order.first_name }},
+
+Your order {{ order.number }} is on its way.
+
+Bean & Leaf{% endautoescape %}

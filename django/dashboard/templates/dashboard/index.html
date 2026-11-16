@@ -1,0 +1,28 @@
+{% extends 'dashboard/base.html' %}
+{% load money %}
+
+{% block content %}
+  <div class="stats">
+    <div class="stat"><span class="muted">Orders today</span><strong>{{ today.orders }}</strong></div>
+    <div class="stat"><span class="muted">Revenue today</span><strong>{{ today.revenue|euros }}</strong></div>
+    <div class="stat"><span class="muted">Revenue, last 30 days</span><strong>{{ last_30_days_revenue|euros }}</strong></div>
+  </div>
+
+  <h2>Latest orders</h2>
+  {% include 'dashboard/order_table.html' with orders=latest_orders %}
+
+  <h2>Low stock</h2>
+  <table>
+    <thead><tr><th>Product</th><th class="number">Stock</th></tr></thead>
+    <tbody>
+      {% for product in low_stock %}
+        <tr>
+          <td><a href="{% url 'dashboard:product_edit' product.pk %}">{{ product.emoji }} {{ product.name }}</a></td>
+          <td class="number">{{ product.stock }}</td>
+        </tr>
+      {% empty %}
+        <tr><td colspan="2" class="empty">Every product has more than 5 left.</td></tr>
+      {% endfor %}
+    </tbody>
+  </table>
+{% endblock %}

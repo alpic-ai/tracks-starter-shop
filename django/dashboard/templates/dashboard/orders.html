@@ -1,0 +1,14 @@
+{% extends 'dashboard/base.html' %}
+
+{% block content %}
+  <div class="toolbar">
+    <h1>Orders</h1>
+    <nav class="filters">
+      <a href="{% url 'dashboard:orders' %}"{% if not status %} class="current"{% endif %}>All</a>
+      {% for value, label in statuses %}
+        <a href="?status={{ value }}"{% if status == value %} class="current"{% endif %}>{{ label }}</a>
+      {% endfor %}
+    </nav>
+  </div>
+  {% include 'dashboard/order_table.html' %}
+{% endblock %}

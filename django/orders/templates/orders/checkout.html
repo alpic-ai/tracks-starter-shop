@@ -1,0 +1,44 @@
+{% extends 'base.html' %}
+{% load money %}
+
+{% block title %}Checkout · Bean &amp; Leaf{% endblock %}
+
+{% block content %}
+  <h1>Checkout</h1>
+  <div class="checkout">
+    <form method="post" novalidate class="stacked-form">
+      {% csrf_token %}
+      {{ form.non_field_errors }}
+      <fieldset>
+        <legend>Contact and shipping</legend>
+        {{ form.email.as_field_group }}
+        {{ form.name.as_field_group }}
+        {{ form.address_line.as_field_group }}
+        <div class="field-row">
+          {{ form.postal_code.as_field_group }}
+          {{ form.city.as_field_group }}
+        </div>
+        {{ form.country.as_field_group }}
+      </fieldset>
+      <fieldset>
+        <legend>Card</legend>
+        {{ form.card_number.as_field_group }}
+        <div class="field-row">
+          {{ form.card_expiry.as_field_group }}
+          {{ form.card_cvc.as_field_group }}
+        </div>
+      </fieldset>
+      <button type="submit" class="primary">Pay {{ totals.total|euros }}</button>
+    </form>
+
+    <aside class="summary">
+      <h2>Order summary</h2>
+      <ul class="lines">
+        {% for line in lines %}
+          <li><span>{{ line.quantity }} × {{ line.product.name }}</span><span>{{ line.total|euros }}</span></li>
+        {% endfor %}
+      </ul>
+      {% include 'includes/totals.html' %}
+    </aside>
+  </div>
+{% endblock %}

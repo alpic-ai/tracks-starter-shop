@@ -1,0 +1,29 @@
+{% load static %}<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>{% block title %}Bean &amp; Leaf{% endblock %}</title>
+  <link rel="stylesheet" href="{% static 'shop.css' %}">
+</head>
+<body>
+  <header class="site-header">
+    <div class="container header-row">
+      <a class="brand" href="{% url 'catalog:index' %}">Bean &amp; Leaf</a>
+      <nav class="categories">
+        {% for category in categories %}
+          <a href="{% url 'catalog:index' %}?category={{ category.slug }}">{{ category.name }}</a>
+        {% endfor %}
+      </nav>
+      <a class="cart-link" href="{% url 'cart:detail' %}">Cart ({{ cart_count }})</a>
+    </div>
+  </header>
+  <main class="container">
+    {% block nav %}{% endblock %}
+    {% for message in messages %}
+      <p class="message message-{{ message.tags }}">{{ message }}</p>
+    {% endfor %}
+    {% block content %}{% endblock %}
+  </main>
+</body>
+</html>
