@@ -1,0 +1,42 @@
+name: FastAPI + React
+
+on:
+  push:
+    paths:
+      - "fastapi-react/**"
+      - ".github/workflows/fastapi-react.yml"
+  pull_request:
+    paths:
+      - "fastapi-react/**"
+      - ".github/workflows/fastapi-react.yml"
+
+jobs:
+  backend:
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: fastapi-react/backend
+    steps:
+      - uses: actions/checkout@v7
+      - uses: astral-sh/setup-uv@v10
+        with:
+          working-directory: fastapi-react/backend
+      - run: uv sync --locked
+      - run: uv run alembic upgrade head && uv run python -m app.seed
+      - run: uv run pytest
+
+  frontend:
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: fastapi-react/frontend
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 24
+          cache: npm
+          cache-dependency-path: fastapi-react/frontend/package-lock.json
+      - run: npm ci
+      - run: npm run lint
+      - run: npm run build
