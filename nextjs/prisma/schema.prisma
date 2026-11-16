@@ -1,0 +1,83 @@
+generator client {
+  provider = "prisma-client"
+  output   = "../app/generated/prisma"
+}
+
+datasource db {
+  provider = "sqlite"
+}
+
+model Category {
+  id       Int       @id @default(autoincrement())
+  slug     String    @unique
+  name     String
+  products Product[]
+}
+
+model Product {
+  id          Int         @id @default(autoincrement())
+  slug        String      @unique
+  name        String
+  description String
+  emoji       String
+  price       Int
+  stock       Int
+  active      Boolean     @default(true)
+  category    Category    @relation(fields: [categoryId], references: [id])
+  categoryId  Int
+  orderLines  OrderLine[]
+}
+
+model DiscountCode {
+  id              Int     @id @default(autoincrement())
+  code            String  @unique
+  percentOff      Int?
+  amountOff       Int?
+  minimumSubtotal Int     @default(0)
+  active          Boolean @default(true)
+}
+
+enum OrderStatus {
+  paid
+  shipped
+  delivered
+  cancelled
+}
+
+model Order {
+  id           Int         @id @default(autoincrement())
+  number       Int         @unique
+  email        String
+  name         String
+  addressLine  String
+  city         String
+  postalCode   String
+  country      String
+  discountCode String?
+  subtotal     Int
+  discount     Int
+  shipping     Int
+  total        Int
+  status       OrderStatus @default(paid)
+  createdAt    DateTime    @default(now())
+  lines        OrderLine[]
+}
+
+model OrderLine {
+  id        Int     @id @default(autoincrement())
+  order     Order   @relation(fields: [orderId], references: [id], onDelete: Cascade)
+  orderId   Int
+  product   Product @relation(fields: [productId], references: [id])
+  productId Int
+  name      String
+  unitPrice Int
+  quantity  Int
+}
+
+model Email {
+  id        Int      @id @default(autoincrement())
+  to        String
+  subject   String
+  body      String
+  createdAt DateTime @default(now())
+}
