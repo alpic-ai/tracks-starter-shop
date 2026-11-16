@@ -1,0 +1,42 @@
+@import 'tailwindcss';
+
+@source '../views';
+@source '../../vendor/laravel/framework/src/Illuminate/Pagination/resources/views/*.blade.php';
+
+@theme {
+    --font-sans: 'Instrument Sans', ui-sans-serif, system-ui, sans-serif, 'Apple Color Emoji', 'Segoe UI Emoji', 'Segoe UI Symbol', 'Noto Color Emoji';
+}
+
+@layer components {
+    .btn {
+        @apply inline-flex items-center justify-center rounded-md bg-amber-700 px-4 py-2 text-sm font-medium text-white hover:bg-amber-800 disabled:opacity-50;
+    }
+
+    .btn-light {
+        @apply inline-flex items-center justify-center rounded-md border border-stone-300 bg-white px-3 py-1.5 text-sm font-medium text-stone-700 hover:bg-stone-100;
+    }
+
+    .input {
+        @apply block w-full rounded-md border border-stone-300 bg-white px-3 py-2 text-sm focus:border-amber-600 focus:ring-1 focus:ring-amber-600 focus:outline-none;
+    }
+
+    .link {
+        @apply text-amber-800 underline-offset-2 hover:underline;
+    }
+
+    .panel {
+        @apply rounded-lg border border-stone-200 bg-white p-5;
+    }
+
+    .table {
+        @apply w-full text-left text-sm;
+
+        & th {
+            @apply border-b border-stone-200 py-2 pr-4 font-medium text-stone-500;
+        }
+
+        & td {
+            @apply border-b border-stone-100 py-2 pr-4;
+        }
+    }
+}
